@@ -86,7 +86,7 @@ require __DIR__ . '/includes/header.php';
           <img src="<?= e(img($c['imagem'], $c['slug'])) ?>" alt="" loading="lazy" width="600" height="450">
           <span class="cat-info">
             <strong><?= e($c['nome']) ?></strong>
-            <small>Pedir orçamento</small>
+            
           </span>
         </a>
       <?php endforeach; ?>
@@ -140,28 +140,12 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<section class="section section-dark cta">
-  <div class="wrap cta-grid">
-    <div>
-      <h2><?= e(setting('cta_titulo')) ?></h2>
-      <p><?= e(setting('cta_texto')) ?></p>
-    </div>
-    <div class="cta-buttons">
-      <a href="<?= e(wa('orcamento')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Solicitar orçamento</strong><small>Valores e prazos sem compromisso</small></span></a>
-      <a href="#produtos" class="cta-btn"><span><strong>Personalizar meu produto</strong><small>Escolha a peça e peça o orçamento</small></span></a>
-      <a href="<?= e(wa('ideia')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Tenho uma ideia para realizar</strong><small>Conte o que você imaginou</small></span></a>
-      <a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Falar com um atendente</strong><small><?= e(setting('horario')) ?></small></span></a>
-    </div>
-  </div>
-</section>
-
 <section class="section section-light about" id="sobre">
   <div class="wrap about-grid">
     <div class="about-mark"><img src="<?= url('assets/img/logo.png') ?>" alt="Logo PM Laser Studio" loading="lazy" width="474" height="329"></div>
     <div>
       <h2><?= e(setting('sobre_titulo')) ?></h2>
       <div class="prose"><?= nl2p(setting('sobre_texto')) ?></div>
-      <a href="<?= url('orcamento.php') ?>" class="btn btn-dark">Fazer uma solicitação</a>
     </div>
   </div>
 </section>

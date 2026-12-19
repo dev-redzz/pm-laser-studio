@@ -15,10 +15,6 @@ $groups = [
         'dif3_titulo' => ['label' => 'Diferencial 3 — título'], 'dif3_texto' => ['label' => 'Diferencial 3 — texto', 'type' => 'textarea', 'rows' => 2],
         'dif4_titulo' => ['label' => 'Diferencial 4 — título'], 'dif4_texto' => ['label' => 'Diferencial 4 — texto', 'type' => 'textarea', 'rows' => 2],
     ],
-    'Chamada para contato' => [
-        'cta_titulo' => ['label' => 'Título'],
-        'cta_texto' => ['label' => 'Texto', 'type' => 'textarea'],
-    ],
     'Sobre a empresa' => [
         'sobre_titulo' => ['label' => 'Título'],
         'sobre_texto' => ['label' => 'Texto', 'type' => 'textarea', 'rows' => 7, 'help' => 'Deixe uma linha em branco para separar parágrafos.'],

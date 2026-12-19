@@ -4,7 +4,7 @@ require __DIR__ . '/_layout.php';
 $stats = [
     ['Novas solicitações', (int)q("SELECT COUNT(*) FROM solicitacoes WHERE status = 'nova'")->fetchColumn(), 'solicitacoes.php?status=nova', 'receipt'],
     ['Em andamento', (int)q("SELECT COUNT(*) FROM solicitacoes WHERE status = 'em_andamento'")->fetchColumn(), 'solicitacoes.php?status=em_andamento', 'clock'],
-    ['Itens em “O que gravamos”', (int)q('SELECT COUNT(*) FROM categorias')->fetchColumn(), 'categorias.php', 'layers'],
+    ['Produtos no site', (int)q('SELECT COUNT(*) FROM categorias')->fetchColumn(), 'categorias.php', 'box'],
     ['Fotos na galeria', (int)q('SELECT COUNT(*) FROM galeria')->fetchColumn(), 'galeria.php', 'image'],
 ];
 $latest = q('SELECT * FROM solicitacoes ORDER BY criado_em DESC LIMIT 6')->fetchAll();
@@ -50,7 +50,7 @@ admin_header('Painel', 'painel');
   <section class="card">
     <div class="card-head"><h2>Atalhos</h2></div>
     <div class="quick">
-      <a href="categorias.php"><?= icon('layers') ?>Editar a lista “O que gravamos”</a>
+      <a href="categorias.php"><?= icon('box') ?>Editar produtos e fotos</a>
       <a href="galeria.php"><?= icon('upload') ?>Enviar fotos para a galeria</a>
       <a href="conteudo.php"><?= icon('pen') ?>Editar textos da página inicial</a>
       <a href="configuracoes.php"><?= icon('whatsapp') ?>WhatsApp e contato</a>

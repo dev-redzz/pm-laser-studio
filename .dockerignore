@@ -1,0 +1,6 @@
+.git
+*.zip
+uploads/**/*.jpg
+uploads/**/*.png
+uploads/**/*.webp
+uploads/**/*.pdf

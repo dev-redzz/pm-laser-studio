@@ -158,7 +158,8 @@ input,select,textarea,button{font:inherit;color:inherit}
 .login-card{width:min(380px,100%);background:#141312;border:1px solid #2a2622;border-radius:18px;padding:2.2rem;color:#eee}
 .login-card img{width:170px;margin:0 auto 1.2rem}
 .login-card h1{font-size:1rem;text-align:center;font-weight:500;color:#bdb5a8;margin-bottom:1.4rem}
-.login-card .f input:not([type=checkbox]):not([type=file]){background:#0d0d0e;border-color:#3a352f;color:#fff}
+.adm-login .login-card .f input:not([type=checkbox]):not([type=file]){background:#0d0d0e;border:1px solid #3a352f;color:#fff;-webkit-text-fill-color:#fff;caret-color:#fff}
+.adm-login .login-card .f input:-webkit-autofill,.adm-login .login-card .f input:-webkit-autofill:hover,.adm-login .login-card .f input:-webkit-autofill:focus{-webkit-box-shadow:0 0 0 40px #0d0d0e inset;-webkit-text-fill-color:#fff;caret-color:#fff}
 .login-card .f input:focus{border-color:var(--gold)}
 .login-back{display:block;text-align:center;margin-top:1.2rem;font-size:.82rem;color:#8f887c}
 

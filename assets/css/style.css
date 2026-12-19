@@ -99,7 +99,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (min-width:1081px){.cat-card:nth-child(6):nth-last-child(2),.cat-card:nth-child(7):last-child{grid-column:span 2;aspect-ratio:8.36/3.4}}
 .cat-card img{width:100%;height:100%;object-fit:cover;opacity:.9;transition:opacity .3s}
 .cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.85))}
-.cat-card:hover img{opacity:1}
 .cat-info{position:absolute;left:1.2rem;right:1.2rem;bottom:1rem;z-index:1;display:flex;flex-direction:column;gap:.15rem}
 .cat-info strong{font-weight:600;font-size:1.02rem}
 .cat-card:first-child .cat-info strong{font-size:1.5rem}

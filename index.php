@@ -78,17 +78,17 @@ require __DIR__ . '/includes/header.php';
   <div class="wrap">
     <header class="section-head">
       <h2>Nossos produtos</h2>
-      <p>Escolha uma opção para pedir o orçamento direto no WhatsApp. Os valores variam conforme o modelo, a quantidade e a arte.</p>
+      <p>Peças personalizadas com nome, frase, data, logotipo ou a sua própria arte. Os valores variam conforme o modelo, a quantidade e a arte.</p>
     </header>
     <div class="cat-grid">
       <?php foreach (categories() as $c): ?>
-        <a href="<?= e(wa('produto', ['produto' => $c['nome']])) ?>" class="cat-card" target="_blank" rel="noopener">
+        <div class="cat-card">
           <img src="<?= e(img($c['imagem'], $c['slug'])) ?>" alt="" loading="lazy" width="600" height="450">
           <span class="cat-info">
             <strong><?= e($c['nome']) ?></strong>
             
           </span>
-        </a>
+        </div>
       <?php endforeach; ?>
     </div>
 

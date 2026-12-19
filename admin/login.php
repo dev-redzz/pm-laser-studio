@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <title>Entrar · Painel PM Laser Studio</title>
 <link rel="icon" type="image/png" href="<?= url('assets/img/favicon.png') ?>">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= url('assets/css/admin.css') ?>?v=3">
+<link rel="stylesheet" href="<?= url('assets/css/admin.css') ?>?v=4">
 </head>
 <body class="adm-login">
 <form method="post" class="login-card">

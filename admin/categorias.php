@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 admin_header('Produtos', 'categorias');
 ?>
-<p class="muted">Cada produto aparece como um quadro na seção “Nossos produtos” da página inicial. Ao clicar no quadro, o cliente abre o WhatsApp com o pedido de orçamento daquele produto. Toque na imagem para trocar a foto do quadro; sem foto, o site usa a ilustração padrão.</p>
+<p class="muted">Cada produto aparece como um quadro na seção “Nossos produtos” da página inicial. Toque na imagem para trocar a foto do quadro; sem foto, o site usa a ilustração padrão.</p>
 
 <div class="cat-admin">
   <?php foreach (categories() as $c): ?>

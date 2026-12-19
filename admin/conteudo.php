@@ -5,9 +5,9 @@ require __DIR__ . '/_settings_form.php';
 $groups = [
     'Banner principal' => [
         'hero_titulo' => ['label' => 'Título', 'max' => 120],
-        'hero_destaque' => ['label' => 'Trecho do título em dourado', 'help' => 'Copie exatamente a parte do título que deve aparecer em dourado. Ex.: <b>peças únicas.</b>'],
+        'hero_destaque' => ['label' => 'Trecho do título em tom apagado', 'help' => 'Copie exatamente a parte final do título que deve aparecer mais clara. Ex.: <b>em peças únicas.</b>'],
         'hero_subtitulo' => ['label' => 'Subtítulo', 'type' => 'textarea', 'rows' => 2],
-        'hero_imagem' => ['label' => 'Imagem do banner (opcional)', 'type' => 'image', 'help' => 'Sem imagem, o banner mostra a animação da gravação a laser do logotipo. Use uma foto horizontal de boa qualidade.'],
+        'hero_imagem' => ['label' => 'Foto de fundo do banner (opcional)', 'type' => 'image', 'help' => 'Sem foto, o fundo mostra a animação do laser gravando o logotipo. Use uma foto escura e horizontal, como a máquina gravando.'],
     ],
     'Diferenciais' => [
         'dif1_titulo' => ['label' => 'Diferencial 1 — título'], 'dif1_texto' => ['label' => 'Diferencial 1 — texto', 'type' => 'textarea', 'rows' => 2],
@@ -26,9 +26,8 @@ $groups = [
     ],
     'Mensagens automáticas do WhatsApp' => [
         'msg_orcamento' => ['label' => 'Botão “Solicitar orçamento”', 'type' => 'textarea', 'rows' => 2],
-        'msg_produto' => ['label' => 'Orçamento de um produto', 'type' => 'textarea', 'rows' => 2, 'help' => 'Use <b>{produto}</b> e <b>{categoria}</b>: o site troca pelo produto escolhido.'],
-        'msg_personalizar' => ['label' => 'Botão “Personalizar meu produto”', 'type' => 'textarea', 'rows' => 2],
-        'msg_ideia' => ['label' => 'Botão “Tenho uma ideia para realizar”', 'type' => 'textarea', 'rows' => 2],
+        'msg_produto' => ['label' => 'Orçamento de um item da lista “O que gravamos”', 'type' => 'textarea', 'rows' => 2, 'help' => 'Use <b>{produto}</b>: o site troca pelo item escolhido. Ex.: Copos personalizados.'],
+                'msg_ideia' => ['label' => 'Botão “Tenho uma ideia para realizar”', 'type' => 'textarea', 'rows' => 2],
         'msg_atendente' => ['label' => 'Botão “Falar com um atendente”', 'type' => 'textarea', 'rows' => 2],
     ],
     'Google e redes sociais (SEO)' => [

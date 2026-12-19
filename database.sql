@@ -100,7 +100,7 @@ INSERT INTO configuracoes (chave, valor) VALUES
 ('horario', 'Segunda a sábado, das 8h às 18h'),
 ('atendimento_info', 'Atendimento pelo WhatsApp e Instagram. Enviamos para todo o Brasil — consulte.'),
 ('hero_titulo', 'Transformamos suas ideias em peças únicas.'),
-('hero_destaque', 'peças únicas.'),
+('hero_destaque', 'em peças únicas.'),
 ('hero_subtitulo', 'Gravação e personalização a laser para presentes, empresas e momentos especiais.'),
 ('hero_imagem', ''),
 ('dif1_titulo', 'Precisão no detalhe'),
@@ -118,7 +118,7 @@ INSERT INTO configuracoes (chave, valor) VALUES
 ('footer_texto', 'Gravação e personalização a laser em copos, garrafas, chaveiros, placas, presentes e produtos corporativos.'),
 ('meta_descricao', 'PM Laser Studio — gravação e personalização a laser em copos, garrafas, chaveiros, placas, presentes e brindes corporativos. Solicite seu orçamento pelo WhatsApp.'),
 ('msg_orcamento', 'Olá, PM Laser Studio! Gostaria de solicitar um orçamento.'),
-('msg_produto', 'Olá, PM Laser Studio! Tenho interesse no produto *{produto}* ({categoria}) e gostaria de solicitar um orçamento.'),
+('msg_produto', 'Olá, PM Laser Studio! Quero um orçamento de *{produto}*.'),
 ('msg_personalizar', 'Olá! Quero personalizar o produto *{produto}*. Posso enviar minha arte ou ideia por aqui?'),
 ('msg_ideia', 'Olá, PM Laser Studio! Tenho uma ideia para realizar e gostaria de conversar sobre a personalização.'),
 ('msg_atendente', 'Olá! Gostaria de falar com um atendente da PM Laser Studio.');

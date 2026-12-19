@@ -119,7 +119,7 @@ function wa_msg(string $type, array $vars = []): string
 {
     $defaults = [
         'orcamento' => 'Olá, PM Laser Studio! Gostaria de solicitar um orçamento.',
-        'produto' => 'Olá, PM Laser Studio! Tenho interesse no produto *{produto}* ({categoria}) e gostaria de solicitar um orçamento.',
+        'produto' => 'Olá, PM Laser Studio! Quero um orçamento de *{produto}*.',
         'personalizar' => 'Olá! Quero personalizar o produto *{produto}*. Posso enviar minha arte ou ideia por aqui?',
         'ideia' => 'Olá, PM Laser Studio! Tenho uma ideia para realizar e gostaria de conversar sobre a personalização.',
         'atendente' => 'Olá! Gostaria de falar com um atendente da PM Laser Studio.',

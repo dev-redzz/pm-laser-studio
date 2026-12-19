@@ -2,44 +2,24 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <img src="<?= url('assets/img/logo-dark.png') ?>" alt="PM Laser Studio — Personalizados a Laser" width="190" height="132" loading="lazy">
+      <img src="<?= url('assets/img/logo-dark.png') ?>" alt="PM Laser Studio, personalizados a laser" width="170" height="118" loading="lazy">
       <p><?= e(setting('footer_texto')) ?></p>
     </div>
-    <div>
-      <h3>Navegue</h3>
-      <ul>
-        <li><a href="<?= url('produtos.php') ?>">Produtos</a></li>
-        <li><a href="<?= url('galeria.php') ?>">Galeria de trabalhos</a></li>
-        <li><a href="<?= url('#como-funciona') ?>">Como funciona</a></li>
-        <li><a href="<?= url('orcamento.php') ?>">Solicitar orçamento</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Categorias</h3>
-      <ul>
-        <?php foreach (array_slice(categories(), 0, 7) as $c): ?>
-          <li><a href="<?= url('produtos.php?categoria=' . urlencode($c['slug'])) ?>"><?= e($c['nome']) ?></a></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-    <div>
-      <h3>Contato</h3>
-      <ul class="contact-list">
-        <?php if (wa_number()): ?><li><?= icon('whatsapp') ?><a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener"><?= e(setting('whatsapp')) ?></a></li><?php endif; ?>
-        <?php if (setting('telefone')): ?><li><?= icon('phone') ?><a href="tel:+55<?= digits(setting('telefone')) ?>"><?= e(setting('telefone')) ?></a></li><?php endif; ?>
-        <li><?= icon('instagram') ?><a href="<?= e(instagram_url()) ?>" target="_blank" rel="noopener">@<?= e(ltrim(setting('instagram', 'pmlaserstudio'), '@')) ?></a></li>
-        <?php if (setting('email')): ?><li><?= icon('mail') ?><a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a></li><?php endif; ?>
-        <?php if (setting('endereco') || setting('cidade')): ?><li><?= icon('pin') ?><span><?= e(trim(setting('endereco') . (setting('endereco') && setting('cidade') ? ' — ' : '') . setting('cidade'))) ?></span></li><?php endif; ?>
-        <?php if (setting('horario')): ?><li><?= icon('clock') ?><span><?= e(setting('horario')) ?></span></li><?php endif; ?>
-      </ul>
-    </div>
+    <dl class="footer-contact">
+      <?php if (wa_number()): ?><div><dt>WhatsApp</dt><dd><a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener"><?= e(setting('whatsapp')) ?></a></dd></div><?php endif; ?>
+      <?php if (setting('telefone')): ?><div><dt>Telefone</dt><dd><a href="tel:+55<?= digits(setting('telefone')) ?>"><?= e(setting('telefone')) ?></a></dd></div><?php endif; ?>
+      <div><dt>Instagram</dt><dd><a href="<?= e(instagram_url()) ?>" target="_blank" rel="noopener">@<?= e(ltrim(setting('instagram', 'pmlaserstudio'), '@')) ?></a></dd></div>
+      <?php if (setting('email')): ?><div><dt>E-mail</dt><dd><a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a></dd></div><?php endif; ?>
+      <?php if (setting('endereco') || setting('cidade')): ?><div><dt>Onde estamos</dt><dd><?= e(trim(setting('endereco') . (setting('endereco') && setting('cidade') ? ', ' : '') . setting('cidade'))) ?></dd></div><?php endif; ?>
+      <?php if (setting('horario')): ?><div><dt>Atendimento</dt><dd><?= e(setting('horario')) ?></dd></div><?php endif; ?>
+    </dl>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <?= date('Y') ?> <?= e(setting('empresa', 'PM Laser Studio')) ?>. Todos os direitos reservados.</span>
-    <span>Valores sob consulta. Imagens ilustrativas.</span>
+    <p>© <?= date('Y') ?> <?= e(setting('empresa', 'PM Laser Studio')) ?>. Todos os direitos reservados.</p>
+    <p>Valores sob consulta.</p>
   </div>
 </footer>
-<a href="<?= e(wa('atendente')) ?>" class="wa-float" target="_blank" rel="noopener" aria-label="Falar com um atendente no WhatsApp"><?= icon('whatsapp') ?><span>Fale conosco</span></a>
-<script src="<?= url('assets/js/main.js') ?>?v=1" defer></script>
+<a href="<?= e(wa('atendente')) ?>" class="wa-float" target="_blank" rel="noopener" aria-label="Falar com um atendente no WhatsApp"><?= icon('whatsapp') ?></a>
+<script src="<?= url('assets/js/main.js') ?>?v=3" defer></script>
 </body>
 </html>

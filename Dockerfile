@@ -1,6 +1,7 @@
 FROM php:8.3-apache
 
 RUN docker-php-ext-install pdo_mysql \
+ && a2dismod -f mpm_event mpm_worker 2>/dev/null; a2enmod mpm_prefork \
  && a2enmod rewrite headers expires deflate remoteip \
  && sed -ri 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf \
  && printf 'ServerName localhost\nServerTokens Prod\nServerSignature Off\nRemoteIPHeader X-Forwarded-For\nRemoteIPTrustedProxy 10.0.0.0/8 100.64.0.0/10 172.16.0.0/12 192.168.0.0/16\n' > /etc/apache2/conf-enabled/pmlaser.conf \

@@ -23,6 +23,10 @@ input,select,textarea,button{font:inherit;color:inherit}
 .adm-side a span{flex:1}
 .badge{background:var(--gold);color:#1a1405;font-size:.7rem;border-radius:999px;padding:.05em .55em;font-weight:600}
 .adm-side-foot{padding:.6rem;border-top:1px solid #26231f;display:grid;gap:2px}
+.adm-side-foot form{margin:0}
+.adm-side-foot button{display:flex;align-items:center;gap:.75rem;width:100%;padding:.65rem .8rem;border:0;border-radius:8px;background:none;color:inherit;font-size:.88rem;cursor:pointer;text-align:left}
+.adm-side-foot button:hover{background:#1b1917;color:#fff}
+.adm-side-foot button .ic{color:var(--gold)}
 .adm-main{flex:1;margin-left:240px;min-width:0}
 .adm-top{display:flex;align-items:center;gap:1rem;padding:1.1rem 2rem;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .adm-top h1{font-size:1.15rem;flex:1}
@@ -132,7 +136,7 @@ input,select,textarea,button{font:inherit;color:inherit}
 .dl dd{margin:0}
 .art-prev{max-height:220px;border-radius:8px;border:1px solid var(--line);margin-bottom:.5rem}
 
-.cat-row{display:block}
+.cat-row{display:grid;grid-template-columns:200px 1fr;gap:1.4rem;align-items:start}
 .cat-img{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:#111}
 .cat-img img{width:100%;height:100%;object-fit:cover}
 .cat-img input{position:absolute;inset:0;opacity:0;cursor:pointer}

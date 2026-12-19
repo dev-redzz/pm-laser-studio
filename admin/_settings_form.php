@@ -1,14 +1,19 @@
 <?php
 function settings_save(array $groups): void
 {
+    $values = [];
     foreach ($groups as $fields) {
         foreach ($fields as $key => $f) {
             if (($f['type'] ?? 'text') === 'image') continue;
             $v = trim((string)($_POST[$key] ?? ''));
             if (($f['type'] ?? '') === 'phone' && $v !== '' && strlen(digits($v)) < 10) throw new RuntimeException($f['label'] . ': informe o número com DDD.');
-            save_setting($key, mb_substr($v, 0, $f['max'] ?? 5000));
+            if (($f['type'] ?? '') === 'email' && $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL)) throw new RuntimeException($f['label'] . ': e-mail inválido.');
+            $values[$key] = mb_substr($v, 0, $f['max'] ?? 5000);
         }
     }
+    db()->beginTransaction();
+    foreach ($values as $k => $v) save_setting($k, $v);
+    db()->commit();
 }
 
 function settings_render(array $groups): void

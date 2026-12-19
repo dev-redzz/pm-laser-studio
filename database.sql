@@ -3,7 +3,7 @@ USE pmlaser;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
-DROP TABLE IF EXISTS produto_fotos, produtos, galeria, categorias, solicitacoes, configuracoes, usuarios;
+DROP TABLE IF EXISTS login_tentativas, produto_fotos, produtos, galeria, categorias, solicitacoes, configuracoes, usuarios;
 SET FOREIGN_KEY_CHECKS = 1;
 
 CREATE TABLE usuarios (
@@ -83,6 +83,13 @@ CREATE TABLE solicitacoes (
   criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   INDEX (status),
   INDEX (criado_em)
+) ENGINE=InnoDB;
+
+CREATE TABLE login_tentativas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(45) NOT NULL,
+  momento DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (ip, momento)
 ) ENGINE=InnoDB;
 
 INSERT INTO usuarios (nome, usuario, senha_hash) VALUES

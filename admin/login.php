@@ -5,23 +5,32 @@ require __DIR__ . '/_layout.php';
 if (admin_user()) redirect(url('admin/'));
 
 $error = '';
-$_SESSION['login_fail'] = array_filter($_SESSION['login_fail'] ?? [], fn($t) => $t > time() - 600);
+$ip = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
+
+function login_attempts(string $ip): int
+{
+    try {
+        return (int)q('SELECT COUNT(*) FROM login_tentativas WHERE ip = ? AND momento > NOW() - INTERVAL 10 MINUTE', [$ip])->fetchColumn();
+    } catch (PDOException) {
+        return 0;
+    }
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    if (count($_SESSION['login_fail']) >= 5) {
-        $error = 'Muitas tentativas. Aguarde 10 minutos e tente novamente.';
+    if (login_attempts($ip) >= 8) {
+        $error = 'Muitas tentativas erradas. Aguarde 10 minutos e tente de novo.';
     } else {
         $u = q('SELECT * FROM usuarios WHERE usuario = ?', [trim((string)($_POST['usuario'] ?? ''))])->fetch();
         if ($u && password_verify((string)($_POST['senha'] ?? ''), $u['senha_hash'])) {
             session_regenerate_id(true);
             $_SESSION['admin_id'] = $u['id'];
             $_SESSION['admin_seen'] = time();
-            $_SESSION['login_fail'] = [];
+            try { q('DELETE FROM login_tentativas WHERE ip = ?', [$ip]); } catch (PDOException) {}
             q('UPDATE usuarios SET ultimo_acesso = NOW() WHERE id = ?', [$u['id']]);
             redirect(url('admin/'));
         }
-        $_SESSION['login_fail'][] = time();
+        try { q('INSERT INTO login_tentativas (ip) VALUES (?)', [$ip]); } catch (PDOException) {}
         usleep(600000);
         $error = 'Usuário ou senha incorretos.';
     }

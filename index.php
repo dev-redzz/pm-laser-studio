@@ -10,7 +10,7 @@ $title = setting('hero_titulo', 'Transformamos suas ideias em peças únicas.');
 $highlight = setting('hero_destaque');
 $titleHtml = e($title);
 if ($highlight !== '' && str_contains($title, $highlight)) {
-    $titleHtml = str_replace(e($highlight), '<em>' . e($highlight) . '</em>', $titleHtml);
+    $titleHtml = str_replace(e($highlight), '<span class="hl">' . e($highlight) . '</span>', $titleHtml);
 }
 $heroImage = setting('hero_imagem');
 
@@ -21,25 +21,22 @@ $steps = [
     ['check', 'Aprove a personalização', 'Você vê a prévia da arte antes de qualquer gravação.'],
     ['box', 'Receba seu produto', 'Peça gravada, conferida e pronta para entregar.'],
 ];
-$difIcons = ['target', 'diamond', 'layers', 'chat'];
 
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow reveal">Gravação e personalização a laser</p>
-      <h1 class="reveal"><?= $titleHtml ?></h1>
-      <p class="hero-sub reveal"><?= e(setting('hero_subtitulo')) ?></p>
-      <div class="hero-actions reveal">
+      <h1 ><?= $titleHtml ?></h1>
+      <p class="hero-sub"><?= e(setting('hero_subtitulo')) ?></p>
+      <div class="hero-actions">
         <a href="<?= e(wa('orcamento')) ?>" class="btn btn-gold" target="_blank" rel="noopener"><?= icon('whatsapp') ?>Solicitar orçamento</a>
-        <a href="#produtos" class="btn btn-outline">Conheça nossos produtos<?= icon('arrow-down') ?></a>
+        <a href="#produtos" class="btn btn-outline">Conheça nossos produtos</a>
       </div>
     </div>
-    <div class="hero-visual reveal" aria-hidden="true">
+    <div class="hero-visual" aria-hidden="true">
       <div class="laser-stage">
-        <div class="bed"></div>
+        
         <div class="plate<?= $heroImage ? ' plate-photo' : '' ?>">
           <?php if ($heroImage): ?>
             <img src="<?= e(img($heroImage)) ?>" alt="" class="plate-img">
@@ -52,7 +49,6 @@ require __DIR__ . '/includes/header.php';
             </div>
           <?php endif; ?>
         </div>
-        <span class="stage-label">PM Laser Studio · <b>gravando</b></span>
       </div>
     </div>
   </div>
@@ -61,8 +57,8 @@ require __DIR__ . '/includes/header.php';
 <section class="features" aria-label="Diferenciais">
   <div class="wrap features-grid">
     <?php for ($i = 1; $i <= 4; $i++): ?>
-      <div class="feature reveal">
-        <?= icon($difIcons[$i - 1]) ?>
+      <div class="feature">
+        
         <div>
           <h3><?= e(setting("dif{$i}_titulo")) ?></h3>
           <p><?= e(setting("dif{$i}_texto")) ?></p>
@@ -80,14 +76,13 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section section-light" id="produtos">
   <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">Catálogo</p>
-      <h2>Nossos <em>produtos</em></h2>
+    <header class="section-head">
+      <h2>Nossos produtos</h2>
       <p>Escolha uma opção para pedir o orçamento direto no WhatsApp. Os valores variam conforme o modelo, a quantidade e a arte.</p>
     </header>
     <div class="cat-grid">
       <?php foreach (categories() as $c): ?>
-        <a href="<?= e(wa('produto', ['produto' => $c['nome']])) ?>" class="cat-card reveal" target="_blank" rel="noopener">
+        <a href="<?= e(wa('produto', ['produto' => $c['nome']])) ?>" class="cat-card" target="_blank" rel="noopener">
           <img src="<?= e(img($c['imagem'], $c['slug'])) ?>" alt="" loading="lazy" width="600" height="450">
           <span class="cat-info">
             <strong><?= e($c['nome']) ?></strong>
@@ -102,16 +97,15 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section section-dark how" id="como-funciona">
   <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">Processo</p>
-      <h2>Como <em>funciona</em></h2>
+    <header class="section-head">
+      <h2>Como funciona</h2>
       <p>Do primeiro contato à peça pronta, você acompanha cada etapa.</p>
     </header>
     <ol class="steps">
       <?php foreach ($steps as $i => [$ic, $t, $d]): ?>
-        <li class="step reveal" style="--d:<?= $i * 90 ?>ms">
-          <span class="step-num"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span>
-          <span class="step-icon"><?= icon($ic) ?></span>
+        <li class="step">
+          <span class="step-num"><?= $i + 1 ?></span>
+          
           <h3><?= e($t) ?></h3>
           <p><?= e($d) ?></p>
         </li>
@@ -122,24 +116,23 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section section-light">
   <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">Portfólio</p>
-      <h2>Trabalhos <em>realizados</em></h2>
+    <header class="section-head">
+      <h2>Trabalhos realizados</h2>
       <p>Detalhes, acabamentos e peças que já saíram do nosso laser.</p>
     </header>
     <?php if ($works): ?>
       <div class="gallery-grid">
         <?php foreach ($works as $w): ?>
-          <a href="<?= e(img($w['imagem'])) ?>" class="gallery-item reveal" data-lightbox data-caption="<?= e($w['titulo']) ?>">
+          <a href="<?= e(img($w['imagem'])) ?>" class="gallery-item" data-lightbox data-caption="<?= e($w['titulo']) ?>">
             <img src="<?= e(img($w['imagem'])) ?>" alt="<?= e($w['titulo']) ?>" loading="lazy">
             <span class="gallery-cap"><strong><?= e($w['titulo']) ?></strong><?php if ($w['categoria_nome']): ?><small><?= e($w['categoria_nome']) ?></small><?php endif; ?></span>
           </a>
         <?php endforeach; ?>
       </div>
-      <div class="center reveal"><a href="<?= url('galeria.php') ?>" class="btn btn-dark">Ver galeria completa<?= icon('arrow-right') ?></a></div>
+      <div class="center"><a href="<?= url('galeria.php') ?>" class="btn btn-dark">Ver galeria completa</a></div>
     <?php else: ?>
-      <div class="empty reveal">
-        <?= icon('image') ?>
+      <div class="empty">
+        
         <p>Nossa galeria está sendo preparada. Enquanto isso, acompanhe os trabalhos mais recentes no Instagram.</p>
         <a href="<?= e(instagram_url()) ?>" class="btn btn-dark" target="_blank" rel="noopener"><?= icon('instagram') ?>@<?= e(ltrim(setting('instagram', 'pmlaserstudio'), '@')) ?></a>
       </div>
@@ -149,28 +142,26 @@ require __DIR__ . '/includes/header.php';
 
 <section class="section section-dark cta">
   <div class="wrap cta-grid">
-    <div class="reveal">
-      <p class="eyebrow">Atendimento</p>
+    <div>
       <h2><?= e(setting('cta_titulo')) ?></h2>
       <p><?= e(setting('cta_texto')) ?></p>
     </div>
-    <div class="cta-buttons reveal">
-      <a href="<?= e(wa('orcamento')) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('receipt') ?><span><strong>Solicitar orçamento</strong><small>Valores e prazos sem compromisso</small></span><?= icon('arrow-right') ?></a>
-      <a href="#produtos" class="cta-btn"><?= icon('pen') ?><span><strong>Personalizar meu produto</strong><small>Escolha a peça e peça o orçamento</small></span><?= icon('arrow-right') ?></a>
-      <a href="<?= e(wa('ideia')) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('idea') ?><span><strong>Tenho uma ideia para realizar</strong><small>Conte o que você imaginou</small></span><?= icon('arrow-right') ?></a>
-      <a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('chat') ?><span><strong>Falar com um atendente</strong><small><?= e(setting('horario')) ?></small></span><?= icon('arrow-right') ?></a>
+    <div class="cta-buttons">
+      <a href="<?= e(wa('orcamento')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Solicitar orçamento</strong><small>Valores e prazos sem compromisso</small></span></a>
+      <a href="#produtos" class="cta-btn"><span><strong>Personalizar meu produto</strong><small>Escolha a peça e peça o orçamento</small></span></a>
+      <a href="<?= e(wa('ideia')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Tenho uma ideia para realizar</strong><small>Conte o que você imaginou</small></span></a>
+      <a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Falar com um atendente</strong><small><?= e(setting('horario')) ?></small></span></a>
     </div>
   </div>
 </section>
 
 <section class="section section-light about" id="sobre">
   <div class="wrap about-grid">
-    <div class="about-mark reveal"><img src="<?= url('assets/img/logo.png') ?>" alt="Logo PM Laser Studio" loading="lazy" width="474" height="329"></div>
-    <div class="reveal">
-      <p class="eyebrow">Sobre</p>
+    <div class="about-mark"><img src="<?= url('assets/img/logo.png') ?>" alt="Logo PM Laser Studio" loading="lazy" width="474" height="329"></div>
+    <div>
       <h2><?= e(setting('sobre_titulo')) ?></h2>
       <div class="prose"><?= nl2p(setting('sobre_texto')) ?></div>
-      <a href="<?= url('orcamento.php') ?>" class="btn btn-dark">Fazer uma solicitação<?= icon('arrow-right') ?></a>
+      <a href="<?= url('orcamento.php') ?>" class="btn btn-dark">Fazer uma solicitação</a>
     </div>
   </div>
 </section>

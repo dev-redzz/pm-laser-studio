@@ -29,8 +29,8 @@ $nav = [
 <link rel="icon" type="image/png" href="<?= url('assets/img/favicon.png') ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="<?= url('assets/css/style.css') ?>?v=4">
 <script type="application/ld+json"><?= json_encode([
     '@context' => 'https://schema.org',
     '@type' => 'LocalBusiness',
@@ -40,7 +40,7 @@ $nav = [
     'telephone' => setting('telefone') ?: setting('whatsapp'),
     'address' => ['@type' => 'PostalAddress', 'streetAddress' => setting('endereco'), 'addressLocality' => setting('cidade'), 'addressCountry' => 'BR'],
     'sameAs' => [instagram_url()],
-], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 </head>
 <body class="<?= e($bodyClass ?? '') ?>">
 <header class="site-header" id="topo">

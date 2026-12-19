@@ -169,8 +169,17 @@ function csrf_field(): string
     return '<input type="hidden" name="csrf" value="' . csrf_token() . '">';
 }
 
+function post_too_large(): bool
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && empty($_POST) && empty($_FILES) && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
+}
+
 function csrf_check(): void
 {
+    if (post_too_large()) {
+        http_response_code(413);
+        exit('<p style="font-family:sans-serif;padding:2rem;max-width:560px">O envio passou do tamanho máximo permitido. Envie menos fotos de cada vez (até 8 por envio) e tente novamente.<br><br><a href="javascript:history.back()">Voltar</a></p>');
+    }
     if (!hash_equals(csrf_token(), (string)($_POST['csrf'] ?? ''))) {
         http_response_code(419);
         exit('Sessão expirada. Volte e tente novamente.');
@@ -201,13 +210,53 @@ function upload_file(array $file, string $folder, array $allowed = ['image/jpeg'
     if ($file['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('Falha no envio do arquivo.');
     if ($file['size'] > $CONFIG['upload_max_mb'] * 1024 * 1024) throw new RuntimeException('Arquivo maior que ' . $CONFIG['upload_max_mb'] . ' MB.');
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($file['tmp_name']);
+    if (in_array($mime, ['image/heic', 'image/heif'], true)) throw new RuntimeException('Fotos em HEIC (iPhone) não são aceitas. No iPhone, vá em Ajustes > Câmera > Formatos e escolha “Mais compatível”, ou envie como JPG.');
     if (!isset($allowed[$mime])) throw new RuntimeException('Formato não permitido. Use: ' . strtoupper(implode(', ', array_unique($allowed))) . '.');
     if (str_starts_with($mime, 'image/') && !@getimagesize($file['tmp_name'])) throw new RuntimeException('Imagem inválida.');
     $dir = ROOT . '/uploads/' . $folder;
     if (!is_dir($dir)) mkdir($dir, 0755, true);
     $name = date('Ymd') . '-' . bin2hex(random_bytes(8)) . '.' . $allowed[$mime];
-    if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) throw new RuntimeException('Não foi possível salvar o arquivo.');
+    if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) throw new RuntimeException('Não foi possível salvar o arquivo. Verifique o volume de uploads.');
+    if (str_starts_with($mime, 'image/')) optimize_image($dir . '/' . $name, $mime);
     return $folder . '/' . $name;
+}
+
+function optimize_image(string $path, string $mime, int $max = 2000): void
+{
+    if (!function_exists('imagecreatetruecolor')) return;
+    $src = match ($mime) {
+        'image/jpeg' => @imagecreatefromjpeg($path),
+        'image/png' => @imagecreatefrompng($path),
+        'image/webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
+        default => false,
+    };
+    if (!$src) return;
+    if ($mime === 'image/jpeg' && function_exists('exif_read_data')) {
+        $o = (int)(@exif_read_data($path)['Orientation'] ?? 1);
+        $rot = [3 => 180, 6 => -90, 8 => 90][$o] ?? 0;
+        if ($rot && ($r = imagerotate($src, $rot, 0))) {
+            imagedestroy($src);
+            $src = $r;
+        }
+    }
+    $w = imagesx($src);
+    $h = imagesy($src);
+    $scale = min(1, $max / max($w, $h));
+    $nw = (int)round($w * $scale);
+    $nh = (int)round($h * $scale);
+    $dst = imagecreatetruecolor($nw, $nh);
+    if ($mime !== 'image/jpeg') {
+        imagealphablending($dst, false);
+        imagesavealpha($dst, true);
+    }
+    imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
+    match ($mime) {
+        'image/jpeg' => imagejpeg($dst, $path, 84),
+        'image/png' => imagepng($dst, $path, 7),
+        'image/webp' => imagewebp($dst, $path, 82),
+    };
+    imagedestroy($src);
+    imagedestroy($dst);
 }
 
 function files_array(array $f): array

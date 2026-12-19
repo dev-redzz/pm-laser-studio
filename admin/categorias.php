@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         } else {
             $nome = trim((string)($_POST['nome'] ?? ''));
-            if (mb_strlen($nome) < 2) throw new RuntimeException('Informe o nome do item.');
+            if (mb_strlen($nome) < 2) throw new RuntimeException('Informe o nome da categoria.');
             $desc = trim((string)($_POST['descricao'] ?? ''));
             $ordem = post_int('ordem');
             $img = upload_file($_FILES['imagem'] ?? [], 'categorias');
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 q('INSERT INTO categorias (nome, slug, descricao, ordem, imagem) VALUES (?,?,?,?,?)', [$nome, unique_slug('categorias', $nome), $desc, $ordem, $img]);
             }
-            flash('Item salvo.');
+            flash('Categoria salva.');
         }
     } catch (RuntimeException $ex) {
         flash($ex->getMessage(), 'error');
@@ -36,22 +36,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 admin_header('O que gravamos', 'categorias');
 ?>
-<p class="muted">Cada item aparece na lista “O que gravamos” da página inicial e abre o WhatsApp com o pedido de orçamento. Os mesmos itens servem para organizar a galeria e o formulário de orçamento.</p>
+<p class="muted">Cada item aparece como um quadro na seção “Nossos produtos” da página inicial e abre o WhatsApp com o pedido de orçamento. Toque na imagem para trocar a foto do quadro; sem foto, o site usa a ilustração padrão.</p>
 
 <div class="cat-admin">
   <?php foreach (categories() as $c): ?>
     <form method="post" enctype="multipart/form-data" class="card cat-row">
       <?= csrf_field() ?><input type="hidden" name="id" value="<?= $c['id'] ?>">
+      <label class="cat-img" title="Trocar imagem de capa">
+        <img src="<?= e(img($c['imagem'], $c['slug'])) ?>" alt="" id="cimg<?= $c['id'] ?>">
+        <input type="file" name="imagem" accept="image/jpeg,image/png,image/webp" data-preview="#cimg<?= $c['id'] ?>">
+        <span>Trocar capa</span>
+      </label>
       <div class="cat-fields">
         <div class="f-row">
           <label class="f grow"><span>Nome</span><input type="text" name="nome" value="<?= e($c['nome']) ?>" required></label>
           <label class="f"><span>Ordem</span><input type="number" name="ordem" value="<?= (int)$c['ordem'] ?>" style="width:80px"></label>
         </div>
-        <label class="f"><span>Descrição (aparece ao lado do nome)</span><input type="text" name="descricao" value="<?= e($c['descricao']) ?>" maxlength="255"></label>
+        <label class="f"><span>Descrição curta</span><input type="text" name="descricao" value="<?= e($c['descricao']) ?>" maxlength="255"></label>
         <div class="cat-actions">
           <span></span>
+          <?php if ($c['imagem']): ?><label class="check small"><input type="checkbox" name="remove_imagem"> remover capa</label><?php endif; ?>
           <button class="a-btn a-btn-sm a-btn-gold" name="action" value="save">Salvar</button>
-          <button class="a-btn a-btn-sm a-btn-danger" name="action" value="delete" formnovalidate onclick="return confirm('Excluir o item “<?= e($c['nome']) ?>”? As fotos da galeria não serão apagadas.')">Excluir</button>
+          <button class="a-btn a-btn-sm a-btn-danger" name="action" value="delete" formnovalidate onclick="return confirm('Excluir a categoria “<?= e($c['nome']) ?>”? As fotos da galeria não serão apagadas.')">Excluir</button>
         </div>
       </div>
     </form>
@@ -59,14 +65,15 @@ admin_header('O que gravamos', 'categorias');
 
   <form method="post" enctype="multipart/form-data" class="card cat-row cat-new">
     <?= csrf_field() ?>
+    <label class="cat-img"><img src="<?= url('assets/img/placeholders/padrao.svg') ?>" alt="" id="cimg0"><input type="file" name="imagem" accept="image/jpeg,image/png,image/webp" data-preview="#cimg0"><span>Imagem de capa</span></label>
     <div class="cat-fields">
-      <h2>Novo item</h2>
+      <h2>Nova categoria</h2>
       <div class="f-row">
         <label class="f grow"><span>Nome</span><input type="text" name="nome" required></label>
         <label class="f"><span>Ordem</span><input type="number" name="ordem" value="<?= count(categories()) + 1 ?>" style="width:80px"></label>
       </div>
-      <label class="f"><span>Descrição (aparece ao lado do nome)</span><input type="text" name="descricao" maxlength="255"></label>
-      <div class="cat-actions"><button class="a-btn a-btn-gold" name="action" value="save">Adicionar item</button></div>
+      <label class="f"><span>Descrição curta</span><input type="text" name="descricao" maxlength="255"></label>
+      <div class="cat-actions"><button class="a-btn a-btn-gold" name="action" value="save">Adicionar categoria</button></div>
     </div>
   </form>
 </div>

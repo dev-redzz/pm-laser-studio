@@ -50,7 +50,7 @@ function admin_header(string $title, string $active = ''): void
   </nav>
   <div class="adm-side-foot">
     <a href="<?= url('') ?>" target="_blank"><?= icon('arrow-right') ?><span>Ver site</span></a>
-    <a href="<?= url('admin/logout.php') ?>"><?= icon('x') ?><span>Sair</span></a>
+    <form method="post" action="<?= url('admin/logout.php') ?>"><?= csrf_field() ?><button type="submit"><?= icon('x') ?><span>Sair</span></button></form>
   </div>
 </aside>
 <div class="adm-main">

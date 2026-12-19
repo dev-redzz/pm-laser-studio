@@ -13,7 +13,7 @@ require __DIR__ . '/includes/header.php';
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Você está em"><a href="<?= url('') ?>">Início</a><span>/</span><b>Galeria</b></nav>
-    <h1>Galeria de <em>trabalhos</em></h1>
+    <h1>Galeria de trabalhos</h1>
     <p>Peças reais, gravadas no nosso estúdio. Toque em uma imagem para ver os detalhes de perto.</p>
   </div>
 </section>
@@ -39,7 +39,7 @@ require __DIR__ . '/includes/header.php';
       </div>
     <?php else: ?>
       <div class="empty">
-        <?= icon('image') ?>
+        
         <p>Em breve, novos trabalhos por aqui. Acompanhe as peças mais recentes no nosso Instagram.</p>
         <a href="<?= e(instagram_url()) ?>" class="btn btn-dark" target="_blank" rel="noopener"><?= icon('instagram') ?>@<?= e(ltrim(setting('instagram', 'pmlaserstudio'), '@')) ?></a>
       </div>

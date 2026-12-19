@@ -71,7 +71,7 @@ require __DIR__ . '/includes/header.php';
 <section class="page-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Você está em"><a href="<?= url('') ?>">Início</a><span>/</span><b>Orçamento</b></nav>
-    <h1>Solicite seu <em>orçamento</em></h1>
+    <h1>Solicite seu orçamento</h1>
     <p>Conte o que você precisa e, se quiser, envie a sua arte. Respondemos pelo WhatsApp com valores e prazos.</p>
   </div>
 </section>
@@ -80,11 +80,11 @@ require __DIR__ . '/includes/header.php';
   <div class="wrap form-layout">
     <?php if ($done): ?>
       <div class="success-card">
-        <span class="success-icon"><?= icon('check') ?></span>
+        
         <h2>Solicitação nº <?= $done['id'] ?> recebida!</h2>
         <p>Para agilizar, envie a mensagem pronta no nosso WhatsApp. Vamos abrir a conversa para você.</p>
         <a href="<?= e($done['link']) ?>" class="btn btn-gold" id="wa-continue"><?= icon('whatsapp') ?>Continuar no WhatsApp</a>
-        <a href="<?= url('') ?>" class="btn-link">Voltar ao site<?= icon('arrow-right') ?></a>
+        <a href="<?= url('') ?>" class="btn-link">Voltar ao site</a>
       </div>
       <script>setTimeout(function(){location.href=document.getElementById('wa-continue').href},2500)</script>
     <?php else: ?>
@@ -120,7 +120,7 @@ require __DIR__ . '/includes/header.php';
         <label class="field"><span>Conte sua ideia</span><textarea name="mensagem" rows="5" placeholder="Nome, frase, data, cores, onde será a gravação, ocasião..."><?= e($data['mensagem']) ?></textarea></label>
         <label class="file-drop">
           <input type="file" name="arquivo" accept=".jpg,.jpeg,.png,.webp,.pdf">
-          <?= icon('upload') ?>
+          
           <span><strong>Enviar arte ou referência</strong><small data-file-label>JPG, PNG, WEBP ou PDF — até <?= (int)$CONFIG['upload_max_mb'] ?> MB (opcional)</small></span>
         </label>
         <button type="submit" class="btn btn-gold btn-block"><?= icon('whatsapp') ?>Enviar solicitação</button>
@@ -131,9 +131,9 @@ require __DIR__ . '/includes/header.php';
     <aside class="contact-aside">
       <h2>Prefere falar direto?</h2>
       <div class="cta-buttons cta-buttons-light">
-        <a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('whatsapp') ?><span><strong>Falar com um atendente</strong><small><?= e(setting('whatsapp', 'WhatsApp')) ?></small></span><?= icon('arrow-right') ?></a>
-        <a href="<?= e(wa('ideia')) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('idea') ?><span><strong>Tenho uma ideia para realizar</strong><small>Conte pelo WhatsApp</small></span><?= icon('arrow-right') ?></a>
-        <a href="<?= e(instagram_url()) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('instagram') ?><span><strong>Instagram</strong><small>@<?= e(ltrim(setting('instagram', 'pmlaserstudio'), '@')) ?></small></span><?= icon('arrow-right') ?></a>
+        <a href="<?= e(wa('atendente')) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('whatsapp') ?><span><strong>Falar com um atendente</strong><small><?= e(setting('whatsapp', 'WhatsApp')) ?></small></span></a>
+        <a href="<?= e(wa('ideia')) ?>" target="_blank" rel="noopener" class="cta-btn"><span><strong>Tenho uma ideia para realizar</strong><small>Conte pelo WhatsApp</small></span></a>
+        <a href="<?= e(instagram_url()) ?>" target="_blank" rel="noopener" class="cta-btn"><?= icon('instagram') ?><span><strong>Instagram</strong><small>@<?= e(ltrim(setting('instagram', 'pmlaserstudio'), '@')) ?></small></span></a>
       </div>
       <ul class="contact-list">
         <?php if (setting('horario')): ?><li><?= icon('clock') ?><span><?= e(setting('horario')) ?></span></li><?php endif; ?>

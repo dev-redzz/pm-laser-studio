@@ -79,6 +79,13 @@ CREATE TABLE solicitacoes (
   INDEX (criado_em)
 ) ENGINE=InnoDB;
 
+CREATE TABLE login_tentativas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(45) NOT NULL,
+  momento DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (ip, momento)
+) ENGINE=InnoDB;
+
 INSERT INTO usuarios (nome, usuario, senha_hash) VALUES
 ('Administrador', 'admin', '$2y$10$jPCC67qtsBzr.4b0T8R2JenhRO7LlVlqO/4Q5JUKxpMpoRtdP2cGe');
 

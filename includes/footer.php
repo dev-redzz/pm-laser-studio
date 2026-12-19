@@ -40,6 +40,6 @@
   </div>
 </footer>
 <a href="<?= e(wa('atendente')) ?>" class="wa-float" target="_blank" rel="noopener" aria-label="Falar com um atendente no WhatsApp"><?= icon('whatsapp') ?><span>Fale conosco</span></a>
-<script src="<?= url('assets/js/main.js') ?>?v=1" defer></script>
+<script src="<?= url('assets/js/main.js') ?>?v=4" defer></script>
 </body>
 </html>

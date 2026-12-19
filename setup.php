@@ -28,13 +28,33 @@ if (!$installed) {
     foreach (array_filter(array_map('trim', preg_split('/;\s*\n/', $sql))) as $stmt) $pdo->exec($stmt);
     echo "[setup] banco instalado.\n";
 
-    if ($pass = getenv('ADMIN_PASSWORD')) {
-        $pdo->prepare('UPDATE usuarios SET senha_hash = ? WHERE usuario = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), 'admin']);
-        echo "[setup] senha do admin definida pela variável ADMIN_PASSWORD.\n";
-    }
     if ($wa = getenv('WHATSAPP')) {
         $pdo->prepare("UPDATE configuracoes SET valor = ? WHERE chave = 'whatsapp'")->execute([$wa]);
     }
 } else {
-    echo "[setup] banco já instalado, nada a fazer.\n";
+    echo "[setup] banco já instalado.\n";
+}
+
+$pdo->exec("CREATE TABLE IF NOT EXISTS login_tentativas (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ip VARCHAR(45) NOT NULL,
+  momento DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX (ip, momento)
+) ENGINE=InnoDB");
+$pdo->exec('DELETE FROM login_tentativas WHERE momento < NOW() - INTERVAL 1 DAY');
+
+$pass = (string)getenv('ADMIN_PASSWORD');
+if ($pass !== '') {
+    $st = $pdo->prepare("SELECT valor FROM configuracoes WHERE chave = 'admin_env_hash'");
+    $st->execute();
+    $stored = (string)$st->fetchColumn();
+    if ($stored === '' || !password_verify($pass, $stored)) {
+        $id = $pdo->query('SELECT id FROM usuarios ORDER BY id LIMIT 1')->fetchColumn();
+        if ($id) {
+            $pdo->prepare('UPDATE usuarios SET senha_hash = ? WHERE id = ?')->execute([password_hash($pass, PASSWORD_DEFAULT), $id]);
+            $pdo->prepare("INSERT INTO configuracoes (chave, valor) VALUES ('admin_env_hash', ?) ON DUPLICATE KEY UPDATE valor = VALUES(valor)")->execute([password_hash($pass, PASSWORD_DEFAULT)]);
+            $pdo->prepare('DELETE FROM login_tentativas')->execute();
+            echo "[setup] senha do painel atualizada pela variável ADMIN_PASSWORD.\n";
+        }
+    }
 }

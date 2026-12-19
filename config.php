@@ -11,5 +11,5 @@ return [
     ],
     'base_url' => $env('BASE_URL'),
     'site_url' => $env('SITE_URL'),
-    'upload_max_mb' => (int)$env('UPLOAD_MAX_MB', 6),
+    'upload_max_mb' => (int)$env('UPLOAD_MAX_MB', 15),
 ];

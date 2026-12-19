@@ -94,7 +94,7 @@ INSERT INTO configuracoes (chave, valor) VALUES
 ('horario', 'Segunda a sábado, das 8h às 18h'),
 ('atendimento_info', 'Atendimento pelo WhatsApp e Instagram. Enviamos para todo o Brasil — consulte.'),
 ('hero_titulo', 'Transformamos suas ideias em peças únicas.'),
-('hero_destaque', 'em peças únicas.'),
+('hero_destaque', 'peças únicas.'),
 ('hero_subtitulo', 'Gravação e personalização a laser para presentes, empresas e momentos especiais.'),
 ('hero_imagem', ''),
 ('dif1_titulo', 'Precisão no detalhe'),

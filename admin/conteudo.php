@@ -5,7 +5,7 @@ require __DIR__ . '/_settings_form.php';
 $groups = [
     'Banner principal' => [
         'hero_titulo' => ['label' => 'Título', 'max' => 120],
-        'hero_destaque' => ['label' => 'Trecho do título em tom apagado', 'help' => 'Copie exatamente a parte final do título que deve aparecer mais clara. Ex.: <b>em peças únicas.</b>'],
+        'hero_destaque' => ['label' => 'Trecho do título em dourado', 'help' => 'Copie exatamente a parte do título que deve aparecer em dourado. Ex.: <b>peças únicas.</b>'],
         'hero_subtitulo' => ['label' => 'Subtítulo', 'type' => 'textarea', 'rows' => 2],
         'hero_imagem' => ['label' => 'Foto de fundo do banner (opcional)', 'type' => 'image', 'help' => 'Sem foto, o fundo mostra a animação do laser gravando o logotipo. Use uma foto escura e horizontal, como a máquina gravando.'],
     ],
